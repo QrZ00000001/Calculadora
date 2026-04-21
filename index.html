@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Impresión | Elefante Difusión</title>
+    <meta name="description" content="Calculadora profesional de optimización de espacio para impresión.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-three-columns">
+        <!-- COLUMNA 1: COSTES Y VALORES -->
+        <aside class="column costs-column">
+            <div class="glass-panel full-height">
+                <div class="column-header">
+                    <span class="sf-icon">💰</span>
+                    <h2>Costes y Valores</h2>
+                </div>
+                
+                <section class="input-grid-single">
+                    <div class="input-group">
+                        <label for="paper-roll-price">Valor Rollo Papel (50 mts)</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="text" id="paper-roll-price" class="auto-format" placeholder="100.000">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="ink-total-price">Valor Tinta (Total Rollo)</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="text" id="ink-total-price" class="auto-format" placeholder="50.000">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sale-price-m2">Valor Venta Impresión Base (por M2)</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="text" id="sale-price-m2" class="auto-format" placeholder="30.000">
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="input-group">
+                        <label>Terminación Impresión</label>
+                        <select id="finish">
+                            <option value="barniz">Barniz</option>
+                            <option value="tinta-blanco">Tinta Blanco</option>
+                            <option value="barniz-blanco">Barniz + Tinta Blanco</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="finish-value">Valor Adicional Terminación (por M2)</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="text" id="finish-value" class="auto-format" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="input-group">
+                        <label>Tipo de Papel</label>
+                        <select id="paper">
+                            <option value="blanco">Blanco</option>
+                            <option value="tornasol">Tornasol</option>
+                            <option value="fotoluminiscente">Fotoluminiscente</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="paper-value">Valor Adicional Papel (por M2)</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="text" id="paper-value" class="auto-format" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="input-group">
+                        <label>Terminación Corte (Automático)</label>
+                        <div class="status-badge" id="cutting-type">Corte Pasado</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="cutting-value">Valor Corte (por M2)</label>
+                        <div class="input-with-prefix">
+                            <span>$</span>
+                            <input type="text" id="cutting-value" class="auto-format" value="5.000">
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Resultados de Costo -->
+                    <div class="financial-results">
+                        <div class="fin-item">
+                            <span>Coste por M2:</span>
+                            <span id="cost-per-m2">$ 0</span>
+                        </div>
+                        <div class="fin-item">
+                            <span>Inversión Total:</span>
+                            <span id="total-investment">$ 0</span>
+                        </div>
+                        <div class="fin-item highlight-green">
+                            <span>Ganancia Estimada:</span>
+                            <span id="estimated-profit">$ 0</span>
+                        </div>
+                        <div class="fin-item">
+                            <span>M2 Utilizados:</span>
+                            <span id="used-m2">0.00 m²</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- COLUMNA 2: CANTIDADES Y GEOMETRÍA -->
+        <main class="column config-column">
+            <div class="glass-panel full-height">
+                <div class="column-header">
+                    <span class="sf-icon">📏</span>
+                    <h2>Cantidades</h2>
+                </div>
+
+                <section class="input-grid-single">
+                    <div class="input-group">
+                        <label for="width">Ancho del diseño (cm)</label>
+                        <input type="number" id="width" placeholder="0.0" step="0.1">
+                    </div>
+                    <div class="input-group">
+                        <label for="height">Alto del diseño (cm)</label>
+                        <input type="number" id="height" placeholder="0.0" step="0.1">
+                    </div>
+
+                    <div class="input-group">
+                    <div class="divider"></div>
+
+                    <div class="input-group">
+                        <label>Tipo de Entrega</label>
+                        <div class="segmented-control">
+                            <input type="radio" name="mode" id="unitario" value="unitario" checked>
+                            <label for="unitario">Unitario</label>
+                            
+                            <input type="radio" name="mode" id="rollo" value="rollo">
+                            <label for="rollo">En Rollo</label>
+                            
+                            <div class="selection-slider"></div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sheet-size">Tamaño del Pliego</label>
+                        <select id="sheet-size">
+                            <option value="45x115">45 cm x 115 cm</option>
+                            <option value="45x140">45 cm x 140 cm</option>
+                            <option value="50x120">50 cm x 120 cm</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="target-qty">Total de stickers deseados</label>
+                        <input type="number" id="target-qty" placeholder="Ej: 500" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="target-m2">Cantidad M2 Objetivo</label>
+                        <input type="number" id="target-m2" placeholder="Ej: 1.5" step="0.1" min="0">
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="results-summary">
+                        <div class="res-card">
+                            <span class="res-label">Por Pliego</span>
+                            <span id="total-count" class="res-value">0</span>
+                        </div>
+                        <div class="res-card blue">
+                            <span class="res-label">Pliegos Req.</span>
+                            <span id="needed-sheets" class="res-value">0</span>
+                        </div>
+                    </div>
+
+                    <div class="details">
+                        <p id="calc-details">Ingresa medidas para calcular</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- COLUMNA 3: VISUALIZADOR -->
+        <section class="column viz-column">
+            <div class="glass-panel viz-panel full-height no-padding">
+                <div class="viz-header-overlay">
+                    <h2>Visualización</h2>
+                    <p id="viz-info">0 x 0 cm</p>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="viz-canvas"></canvas>
+                </div>
+                <div class="viz-footer-overlay">
+                    <div class="legend-item"><span class="dot design"></span> Diseño</div>
+                    <div class="legend-item"><span class="dot margin"></span> Margen</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; <span id="year">2026</span> Elefante Difusión. Diseño Premium.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
