@@ -11,16 +11,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <div class="loader-text">ELEFANTE DIFUSIÓN</div>
+        </div>
+    </div>
+
     <div class="app-three-columns">
         <!-- COLUMNA 1: COSTES Y VALORES -->
         <aside class="column costs-column">
             <div class="glass-panel full-height">
+                <!-- SECCIÓN PERFIL (STICKY) -->
+                <div class="profile-sticky-header">
+                    <div class="column-header">
+                        <span class="sf-icon">👤</span>
+                        <h2>Perfil de Clientes</h2>
+                    </div>
+                    <div class="profile-section">
+                        <div class="input-group">
+                            <div class="profile-controls">
+                                <select id="client-profile">
+                                    <option value="general">General (Por defecto)</option>
+                                </select>
+                                <button id="save-profile-btn" class="icon-btn" title="Guardar/Actualizar Perfil">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                </button>
+                                <button id="delete-profile-btn" class="icon-btn danger" title="Eliminar Perfil" style="display:none;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                </div>
+
                 <div class="column-header">
                     <span class="sf-icon">💰</span>
                     <h2>Costes y Valores</h2>
                 </div>
                 
                 <section class="input-grid-single">
+
                     <div class="input-group">
                         <label for="paper-roll-price">Valor Rollo Papel (50 mts)</label>
                         <div class="input-with-prefix">
@@ -30,11 +63,12 @@
                     </div>
                     
                     <div class="input-group">
-                        <label for="ink-total-price">Valor Tinta (Total Rollo)</label>
+                        <label for="ink-bottle-price">Precio Botella Tinta (1 Litro)</label>
                         <div class="input-with-prefix">
                             <span>$</span>
-                            <input type="text" id="ink-total-price" class="auto-format" placeholder="50.000">
+                            <input type="text" id="ink-bottle-price" class="auto-format" placeholder="110.000">
                         </div>
+                        <small class="input-hint">Calc. automática: ~25ml/m² (CMYK+W+C)</small>
                     </div>
 
                     <div class="input-group">
@@ -50,6 +84,7 @@
                     <div class="input-group">
                         <label>Terminación Impresión</label>
                         <select id="finish">
+                            <option value="ninguna">Ninguna</option>
                             <option value="barniz">Barniz</option>
                             <option value="tinta-blanco">Tinta Blanco</option>
                             <option value="barniz-blanco">Barniz + Tinta Blanco</option>
@@ -100,20 +135,36 @@
                     <!-- Resultados de Costo -->
                     <div class="financial-results">
                         <div class="fin-item">
-                            <span>Coste por M2:</span>
+                            <span>Precio Venta M2:</span>
                             <span id="cost-per-m2">$ 0</span>
                         </div>
                         <div class="fin-item">
-                            <span>Inversión Total:</span>
+                            <span>Inversión (Gasto):</span>
                             <span id="total-investment">$ 0</span>
                         </div>
+                        <div class="fin-item">
+                            <span>Venta Total (Bruto):</span>
+                            <span id="total-sale-value">$ 0</span>
+                        </div>
                         <div class="fin-item highlight-green">
-                            <span>Ganancia Estimada:</span>
+                            <span>Utilidad (Ganancia):</span>
                             <span id="estimated-profit">$ 0</span>
                         </div>
                         <div class="fin-item">
                             <span>M2 Utilizados:</span>
                             <span id="used-m2">0.00 m²</span>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="iva-toggle-container">
+                            <label class="switch-label">
+                                <span>Incluir IVA (19%)</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="iva-toggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </label>
                         </div>
                     </div>
                 </section>
@@ -157,9 +208,10 @@
                     <div class="input-group">
                         <label for="sheet-size">Tamaño del Pliego</label>
                         <select id="sheet-size">
-                            <option value="45x115">45 cm x 115 cm</option>
-                            <option value="45x140">45 cm x 140 cm</option>
-                            <option value="50x120">50 cm x 120 cm</option>
+                            <option value="45x115">45x115 (blackout 1,25mt)</option>
+                            <option value="45x125">45x125 (blanco 1,35mts)</option>
+                            <option value="45x140">45x140 (blanco 1,5mts)</option>
+                            <option value="50x120">50x120 (fotoluminiscente 60cm)</option>
                         </select>
                     </div>
 
